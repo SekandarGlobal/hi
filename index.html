@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coinzo | Skill-Based Rewards</title>
+    <style>
+        :root {
+            --bg: #0a0a0c;
+            --primary: #6366f1;
+            --accent: #00dc82;
+            --surface: #16161a;
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #ffffff;
+            --text-dim: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- STICKY NAV --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 12, 0.8);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        .btn-cta {
+            background: var(--text);
+            color: var(--bg);
+            padding: 10px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: 0.3s ease;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            padding: 180px 5% 100px;
+            text-align: center;
+            background: radial-gradient(circle at top, #1e1b4b 0%, #0a0a0c 60%);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            line-height: 1.1;
+            font-weight: 900;
+            margin-bottom: 24px;
+            letter-spacing: -2px;
+        }
+
+        .hero p {
+            color: var(--text-dim);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        /* --- MARQUEE --- */
+        .ticker {
+            background: var(--surface);
+            padding: 20px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+            display: flex;
+        }
+
+        .ticker-track {
+            display: flex;
+            white-space: nowrap;
+            animation: slide 30s linear infinite;
+        }
+
+        .ticker-item {
+            padding: 0 40px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-dim);
+        }
+
+        @keyframes slide {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- BENTO GRID --- */
+        .features {
+            padding: 100px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .bento-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            transition: 0.4s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        .bento-box:hover {
+            border-color: var(--primary);
+            transform: translateY(-8px);
+        }
+
+        .span-2 { grid-column: span 2; }
+
+        .icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 12px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        /* --- SCROLL REVEAL --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 1s all ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- GAME CARDS --- */
+        .games {
+            padding: 100px 0;
+            overflow-x: auto;
+        }
+
+        .games-flex {
+            display: flex;
+            gap: 20px;
+            padding: 0 5%;
+        }
+
+        .game-card {
+            min-width: 300px;
+            height: 400px;
+            background: #1c1c21;
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .game-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 100px 5% 50px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .social-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .bento-grid { grid-template-columns: 1fr; }
+            .span-2 { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Coinzo</div>
+        <a href="#" class="btn-cta">Download App</a>
+    </nav>
+
+    <section class="hero">
+        <h1 class="reveal">Play. Compete.<br><span style="color: var(--primary);">Earn Cash.</span></h1>
+        <p class="reveal">The global arena for mobile gamers. Join tournaments, sharpen your skills, and get paid for every victory.</p>
+        <div class="reveal">
+            <a href="#" class="btn-cta" style="padding: 18px 40px; font-size: 1rem;">Get Started Now</a>
+        </div>
+    </section>
+
+    <div class="ticker">
+        <div class="ticker-track">
+            <div class="ticker-item">Instant Payouts</div>
+            <div class="ticker-item">Secure Wallet</div>
+            <div class="ticker-item">Daily Tournaments</div>
+            <div class="ticker-item">Anti-Cheat Certified</div>
+            <div class="ticker-item">24/7 Support</div>
+            <div class="ticker-item">Instant Payouts</div>
+            <div class="ticker-item">Secure Wallet</div>
+            <div class="ticker-item">Daily Tournaments</div>
+            <div class="ticker-item">Anti-Cheat Certified</div>
+            <div class="ticker-item">24/7 Support</div>
+        </div>
+    </div>
+
+    <section class="features">
+        <div class="bento-grid">
+            <div class="bento-box span-2 reveal">
+                <div class="icon">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+                </div>
+                <h3>Advanced Matchmaking</h3>
+                <p>Our algorithm pairs you with opponents of similar skill levels, ensuring every match is fair and every win is earned.</p>
+            </div>
+            <div class="bento-box reveal">
+                <div class="icon">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+                <h3>Secure Security</h3>
+                <p>Military-grade encryption for all financial transactions and data.</p>
+            </div>
+            <div class="bento-box reveal">
+                <div class="icon">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M12 11v2m0 0v2m0-2h2m-2 0H10"></path></svg>
+                </div>
+                <h3>Rapid Withdrawals</h3>
+                <p>Cash out to your bank or crypto wallet within minutes of winning.</p>
+            </div>
+            <div class="bento-box span-2 reveal">
+                <div class="icon">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                </div>
+                <h3>24/7 Live Events</h3>
+                <p>There is always a prize to be won. Join scheduled massive tournaments or hop into 1-on-1 duels anytime you want.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="games reveal">
+        <div class="games-flex">
+            <div class="game-card">
+                <div style="z-index: 1;">
+                    <h4 style="color: var(--accent);">Arcade</h4>
+                    <h2>Bubble Blast</h2>
+                </div>
+            </div>
+            <div class="game-card">
+                <div style="z-index: 1;">
+                    <h4 style="color: var(--accent);">Puzzle</h4>
+                    <h2>Logic Block</h2>
+                </div>
+            </div>
+            <div class="game-card">
+                <div style="z-index: 1;">
+                    <h4 style="color: var(--accent);">Action</h4>
+                    <h2>Strike Zone</h2>
+                </div>
+            </div>
+            <div class="game-card">
+                <div style="z-index: 1;">
+                    <h4 style="color: var(--accent);">Strategy</h4>
+                    <h2>Chess Kings</h2>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-links">
+            <a href="#">Twitter</a>
+            <a href="#">Discord</a>
+            <a href="#">Instagram</a>
+            <a href="#">Support</a>
+        </div>
+        <p style="color: var(--text-dim); font-size: 0.8rem;">&copy; 2024 Coinzo Gaming. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Reveal elements on scroll
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+
+        // Run once on load to show elements already in view
+        window.onload = reveal;
+    </script>
+</body>
+</html>
+
